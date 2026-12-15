@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>What's in My Fridge | Cook with what you already have</title>
+  <meta name="description" content="Type in the ingredients you have at home and discover meals you can make tonight, with photos, step-by-step instructions and filters by category and cuisine.">
 
   <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="What's in My Fridge">
+  <meta property="og:description" content="Add the ingredients you have and find meals you can cook tonight.">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://www.themealdb.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -26,12 +27,14 @@
 
   <!-- DEMO ONLY: remove when the client signs -->
   <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
+    Concept preview of "What's in My Fridge". Not an official product.
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
+      <a class="logo" href="#top" aria-label="What's in My Fridge home">
+        <span class="logo-mark" aria-hidden="true"></span>What's in My&nbsp;Fridge
+      </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -40,10 +43,9 @@
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#services">Services</a></li>
+          <li><a href="#finder">Find meals</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
           <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
         </ul>
       </nav>
@@ -51,140 +53,154 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- HERO + INGREDIENT PICKER -->
     <section class="hero" id="top">
-      <div class="container hero-inner">
+      <div class="container">
         <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
-          </div>
+          <p class="eyebrow">Less waste, less guessing</p>
+          <h1>Open the fridge. <span class="hl">Find dinner.</span></h1>
+          <p class="lead">Add the ingredients you already have and we'll show you real meals you can make with them, with photos and step-by-step instructions.</p>
         </div>
-        <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
+
+        <div class="fridge-panel" id="finder">
+          <form class="ing-form" id="ing-form" autocomplete="off">
+            <label for="ing-input" class="panel-label">What's in your fridge?</label>
+            <div class="ing-row">
+              <input id="ing-input" type="text" list="ing-list" placeholder="e.g. chicken, rice, garlic" aria-describedby="ing-hint">
+              <button type="submit" class="btn">Add</button>
+            </div>
+            <datalist id="ing-list"></datalist>
+            <p id="ing-hint" class="hint">Press Enter after each ingredient, or separate several with commas.</p>
+          </form>
+
+          <div class="chips-wrap">
+            <h2 class="panel-label" id="your-ing-label">Your ingredients</h2>
+            <ul class="chips" id="your-chips" aria-labelledby="your-ing-label" aria-live="polite">
+              <li class="chips-empty">Nothing added yet.</li>
+            </ul>
+          </div>
+
+          <div class="chips-wrap">
+            <h2 class="panel-label" id="quick-label">Quick add</h2>
+            <ul class="chips chips-quick" id="quick-chips" aria-labelledby="quick-label"></ul>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn-big" id="find-btn">Find meals</button>
+            <button type="button" class="btn btn-ghost" id="random-btn">Surprise me</button>
+            <button type="button" class="link-btn" id="clear-btn">Clear all</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
+    <!-- RESULTS -->
+    <section class="section section-results" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Meal ideas</p>
+            <h2 id="results-title">Meals you could make</h2>
+            <p class="muted" id="results-status" role="status">Add a few ingredients and press <strong>Find meals</strong>.</p>
+          </div>
+
+          <fieldset class="filters" id="filters">
+            <legend class="visually-hidden">Filter meals</legend>
+            <div class="field">
+              <label for="f-category">Category</label>
+              <select id="f-category"><option value="">All categories</option></select>
+            </div>
+            <div class="field">
+              <label for="f-area">Cuisine</label>
+              <select id="f-area"><option value="">All cuisines</option></select>
+            </div>
+            <div class="field">
+              <label for="f-match">Matching</label>
+              <select id="f-match">
+                <option value="any">Uses any of my ingredients</option>
+                <option value="all">Uses all of my ingredients</option>
+              </select>
+            </div>
+          </fieldset>
+        </div>
+
+        <ul class="meal-grid" id="meal-grid"></ul>
+        <div class="more-wrap"><button type="button" class="btn btn-ghost" id="more-btn" hidden>Show more meals</button></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section-alt" id="how">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps from fridge to plate</h2>
         </div>
-        <ul class="card-grid">
+        <ol class="steps">
           <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>List what you have</h3>
+            <p>Type ingredients or tap the quick-add buttons. Suggestions appear as you type, so names match the recipe library.</p>
           </li>
           <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Narrow it down</h3>
+            <p>Filter by category or cuisine, and choose whether a meal must use every ingredient or just some of them.</p>
           </li>
           <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Cook it</h3>
+            <p>Open a meal to see the full ingredient list, with the ones you already have ticked off, plus step-by-step instructions.</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
+        <div class="about-art reveal" aria-hidden="true">
+          <div class="fridge-door"><span></span><span></span><span></span></div>
+        </div>
         <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
+          <p class="eyebrow">Why it exists</p>
+          <h2>Use up what you bought</h2>
+          <p>Half a pack of mince, two eggs and a lonely tomato is not nothing. It's the start of dinner. What's in My Fridge turns the odds and ends you already own into meal ideas, so less food goes in the bin and fewer evenings start with "what do we eat?"</p>
+          <p>[Short founder story or mission statement goes here.]</p>
+          <p class="muted small">Recipe data and photos come from <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a>, a free, open recipe database.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
-        </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section cta" id="contact">
       <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
+        <h2>Got feedback or a recipe idea?</h2>
+        <p>We'd love to hear what you cooked and what you'd like the app to do next.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
-          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
+          <a class="btn btn-light" href="mailto:hello@example.com">[hello@example.com]</a>
+          <a class="btn btn-ghost-light" href="#finder">Find a meal</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- RECIPE DIALOG -->
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-title">
+    <div class="recipe-inner">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close recipe">&times;</button>
+      <div id="recipe-body"></div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
+      <p>&copy; <span id="year"></span> What's in My Fridge &middot; Recipes from <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a></p>
+      <p class="muted">Concept site by NokulungaH</p>
     </div>
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/fridge.js" defer></script>
 </body>
 </html>
