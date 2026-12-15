@@ -258,14 +258,14 @@ h1 .hl::after {
 
 .doodles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .doodle { position: absolute; width: clamp(48px, 7vw, 84px); height: auto; animation: bob 5s ease-in-out infinite; }
-.doodle.d-tomato { left: 3%; top: 64%; }
+.doodle.d-tomato { left: 8%; bottom: 3%; }
 .doodle.d-egg { left: 40%; top: 6%; width: clamp(56px, 8vw, 96px); animation-delay: -1s; }
 .doodle.d-carrot { right: 2%; top: 4%; animation-delay: -2s; }
 .doodle.d-lemon { right: 4%; bottom: 4%; animation-delay: -3s; }
 .doodle.d-chili { left: 46%; bottom: 3%; animation-delay: -4s; }
 @media (max-width: 959px) {
   .doodle.d-egg, .doodle.d-chili { display: none; }
-  .doodle.d-tomato { left: auto; right: 4%; top: 20%; }
+  .doodle.d-tomato { left: auto; bottom: auto; right: 4%; top: 20%; }
   .doodle.d-carrot { top: 1%; right: 3%; }
   .doodle.d-lemon { display: none; }
 }
