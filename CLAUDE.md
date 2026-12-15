@@ -6,13 +6,18 @@ before making changes.
 
 ## Project facts (fill these in for each prospect)
 
-- **Business name:** TODO
-- **Industry / what they do:** TODO
-- **Location / service area:** TODO
-- **Phone / email to display:** TODO (use the business's public details only)
-- **Brand colors:** TODO (hex values; otherwise derive a palette from their logo or storefront)
-- **Tone:** TODO (e.g. warm and local, premium, playful, no-nonsense)
-- **Key goal of the site:** TODO (e.g. get calls, book appointments, show menu)
+- **Business name:** What's in My Fridge (concept web app; no existing business or brand found)
+- **Industry / what they do:** Recipe discovery: users enter ingredients they have and get meal ideas with photos, instructions and filters
+- **Location / service area:** Online, anywhere
+- **Phone / email to display:** Placeholder `[hello@example.com]` until the client supplies one
+- **Brand colors:** None published; derived "fresh fridge" palette: green #17694a, tomato #ff7a59, mint #e3f1ea, ink #11241b
+- **Tone:** Friendly, practical, anti-food-waste
+- **Key goal of the site:** Let visitors find a meal from their ingredients in under a minute
+- **Data source:** TheMealDB public API (`https://www.themealdb.com/api/json/v1/1/`, free test key `1`).
+  This is the one approved external dependency besides Google Fonts. Recipe photos are hot-linked from
+  TheMealDB (`strMealThumb` + `/medium` or `/large`). The free key only filters by one ingredient per call,
+  so `js/fridge.js` queries each ingredient and ranks meals by how many match. For a public launch,
+  get a TheMealDB supporter key and credit TheMealDB.
 
 ## Tech rules
 
