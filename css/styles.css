@@ -462,3 +462,11 @@ h1 .hl::after {
   .meal-img img, .meal-card, .chip { transition: none; }
   .skeleton { animation: none; }
 }
+
+/* Phone tweaks: keep doodles and the fridge handle off the text */
+@media (max-width: 600px) {
+  .doodle.d-tomato { display: none; }
+  .doodle.d-carrot { width: 44px; }
+  .fridge-panel { padding-right: clamp(1.5rem, 3vw, 2.2rem); }
+  .fridge-panel::after { display: none; }
+}
