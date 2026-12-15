@@ -66,10 +66,10 @@
     if (!mine.length) {
       yourChips.append(el('li', { class: 'chips-empty', text: 'Nothing added yet.' }));
     }
-    mine.forEach((name) => {
+    mine.forEach((name, i) => {
       yourChips.append(el('li', {},
         el('button', {
-          type: 'button', class: 'chip chip-on',
+          type: 'button', class: 'chip chip-on c' + (i % 4),
           'aria-label': `Remove ${name}`,
           onclick: () => { mine = mine.filter((m) => m !== name); renderChips(); },
         }, name, el('span', { class: 'chip-x', 'aria-hidden': 'true', text: '×' }))));

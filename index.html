@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.themealdb.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -55,9 +55,16 @@
   <main id="main">
     <!-- HERO + INGREDIENT PICKER -->
     <section class="hero" id="top">
+      <div class="doodles" aria-hidden="true">
+        <svg class="doodle d-tomato" viewBox="0 0 80 80"><circle class="fill-tomato stroke-ink" cx="40" cy="44" r="28"/><path class="fill-leaf stroke-ink" d="M40 18 l6 -8 l2 10 l10 -2 l-8 8 l-10 -2 l-10 2 l-8 -8 l10 2 l2 -10z"/><path class="stroke-ink" fill="none" d="M27 38 q-3 6 0 12"/></svg>
+        <svg class="doodle d-egg" viewBox="0 0 100 80"><path class="fill-white stroke-ink" d="M14 44 c-6 -20 14 -34 32 -30 c12 -10 36 -4 38 14 c14 8 8 32 -10 32 c-10 10 -34 12 -44 4 c-14 2 -24 -8 -16 -20z"/><circle class="fill-yolk stroke-ink" cx="50" cy="40" r="13"/><path class="stroke-ink" fill="none" d="M45 35 q3 -4 8 -3"/></svg>
+        <svg class="doodle d-carrot" viewBox="0 0 80 90"><path class="fill-leaf stroke-ink" d="M48 22 l-4 -18 l10 14 l6 -14 l0 18 l14 -8 l-12 16z"/><path class="fill-carrot stroke-ink" d="M44 20 c10 -2 20 6 18 16 l-44 50 c-4 2 -6 0 -4 -4 l18 -50 c2 -6 6 -11 12 -12z"/><path class="stroke-ink" fill="none" d="M38 42 l8 4 M30 58 l7 3"/></svg>
+        <svg class="doodle d-lemon" viewBox="0 0 80 80"><circle class="fill-yolk stroke-ink" cx="40" cy="40" r="30"/><circle class="fill-lemon" cx="40" cy="40" r="22"/><path class="stroke-ink" fill="none" d="M40 18 v44 M18 40 h44 M24 24 l32 32 M56 24 l-32 32"/></svg>
+        <svg class="doodle d-chili" viewBox="0 0 90 60"><path class="fill-tomato stroke-ink" d="M18 22 c20 -6 50 0 64 26 c-24 -6 -48 -2 -64 -8 c-8 -4 -8 -16 0 -18z"/><path class="fill-leaf stroke-ink" d="M18 22 c-6 -2 -10 2 -10 8 c0 4 4 8 10 10 z"/><path class="stroke-ink" fill="none" d="M8 30 q-4 -10 -2 -18"/></svg>
+      </div>
       <div class="container">
         <div class="hero-text">
-          <p class="eyebrow">Less waste, less guessing</p>
+          <p class="eyebrow">Psst… dinner is already in there</p>
           <h1>Open the fridge. <span class="hl">Find dinner.</span></h1>
           <p class="lead">Add the ingredients you already have and we'll show you real meals you can make with them, with photos and step-by-step instructions.</p>
         </div>
@@ -99,7 +106,7 @@
       <div class="container">
         <div class="results-head">
           <div>
-            <p class="eyebrow">Meal ideas</p>
+            <p class="eyebrow">Ooh, look what you can cook</p>
             <h2 id="results-title">Meals you could make</h2>
             <p class="muted" id="results-status" role="status">Add a few ingredients and press <strong>Find meals</strong>.</p>
           </div>

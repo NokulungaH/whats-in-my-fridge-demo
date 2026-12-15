@@ -10,8 +10,8 @@ before making changes.
 - **Industry / what they do:** Recipe discovery: users enter ingredients they have and get meal ideas with photos, instructions and filters
 - **Location / service area:** Online, anywhere
 - **Phone / email to display:** Placeholder `[hello@example.com]` until the client supplies one
-- **Brand colors:** None published; derived "fresh fridge" palette: green #17694a, tomato #ff7a59, mint #e3f1ea, ink #11241b
-- **Tone:** Friendly, practical, anti-food-waste
+- **Brand colors:** None published; derived playful kitchen palette: tomato #c7361f, mustard #ffc23d, basil #237a40, cream #fff6e9, espresso #2b1a12. Fonts: Fredoka (headings), Nunito (body), Caveat (handwritten eyebrows)
+- **Tone:** Fun, cheerful kitchen: sticker shadows, gingham, food doodles, anti-food-waste
 - **Key goal of the site:** Let visitors find a meal from their ingredients in under a minute
 - **Data source:** TheMealDB public API (`https://www.themealdb.com/api/json/v1/1/`, free test key `1`).
   This is the one approved external dependency besides Google Fonts. Recipe photos are hot-linked from
